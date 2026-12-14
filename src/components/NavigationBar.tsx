@@ -370,7 +370,7 @@ export function NavigationBar({
     {/* Mobile-Only Top-Left Vertical Bar: Zoom & Viewport */}
     <div
       aria-label="Viewport controls"
-      className="fixed left-3 top-[4.25rem] z-30 flex flex-col items-center gap-1 rounded-2xl border border-canvas-border bg-canvas/90 p-1 shadow-floating backdrop-blur-md sm:hidden"
+      className="fixed left-3 top-[7.5rem] z-30 flex flex-col items-center gap-1 rounded-2xl border border-canvas-border bg-canvas/90 p-1 shadow-floating backdrop-blur-md sm:hidden"
     >
       <button
         type="button"

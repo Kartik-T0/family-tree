@@ -416,9 +416,9 @@ export function MemberForm({
       aria-labelledby={titleId}
       className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-canvas-border bg-canvas p-0 text-ink shadow-floating"
     >
-      <div className="flex max-h-[88vh] flex-col">
+      <div className="flex max-h-[85dvh] flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-canvas-border px-6 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-canvas-border px-6 py-4">
           <div>
             <h1 id={titleId} className="font-serif text-xl font-medium tracking-tight text-ink">
               {isEdit ? 'Edit Member' : 'Add Member'}
@@ -673,7 +673,7 @@ export function MemberForm({
           </div>
 
           {/* Footer actions */}
-          <div className="flex items-center justify-between gap-2.5 border-t border-canvas-border bg-canvas px-6 py-4">
+          <div className="flex shrink-0 items-center justify-between gap-2.5 border-t border-canvas-border bg-canvas px-6 py-4">
             <div>
               {isEdit && modalState?.memberToEdit && onRequestDeleteMember && (
                 <Button
