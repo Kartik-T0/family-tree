@@ -19,7 +19,6 @@ import type {
 } from '../types/family';
 import { useAnimatedNodes } from '../hooks/useAnimatedNodes';
 import { MEMBER_NODE_HEIGHT, MEMBER_NODE_WIDTH } from '../utils/layoutEngine';
-import { toRomanNumeral } from '../utils/validation';
 import { TRANSLATIONS, type AppLanguage, type AppTheme } from '../utils/preferences';
 import { FamilyNode } from './FamilyNode';
 import { SpouseConnector } from './SpouseConnector';
@@ -96,7 +95,6 @@ export function FamilyTree({
   const reactFlow = useReactFlow<AppFlowNode, AppFlowEdge>();
   const animatedNodes = useAnimatedNodes(targetNodes);
   const t = TRANSLATIONS[language];
-  const [activeGenFilter, setActiveGenFilter] = useState<number | 'all'>('all');
   const [welcomeTitleDraft, setWelcomeTitleDraft] = useState(activeTreeName);
   const didInitialFitRef = useRef(false);
 
@@ -105,12 +103,10 @@ export function FamilyTree({
   }, [activeTreeName]);
 
   const handleFitView = useCallback(() => {
-    setActiveGenFilter('all');
     void reactFlow.fitView({ padding: 0.22, duration: 520, maxZoom: 1.15 });
   }, [reactFlow]);
 
   const handleResetView = useCallback(() => {
-    setActiveGenFilter('all');
     if (targetNodes.length === 0) {
       void reactFlow.setViewport({ x: 0, y: 0, zoom: 1 }, { duration: 420 });
       return;
@@ -129,21 +125,6 @@ export function FamilyTree({
       void reactFlow.setCenter(centerX, centerY, { zoom: nextZoom, duration: 550 });
     },
     [onSelectMember, reactFlow, targetNodes]
-  );
-
-  const handleFocusGeneration = useCallback(
-    (genLevel: number) => {
-      const gen = generations.find((g) => g.level === genLevel);
-      if (!gen || gen.memberIds.length === 0) return;
-      setActiveGenFilter(genLevel);
-      void reactFlow.fitView({
-        nodes: gen.memberIds.map((id) => ({ id })),
-        padding: 0.35,
-        duration: 580,
-        maxZoom: 1.12,
-      });
-    },
-    [generations, reactFlow]
   );
 
   useEffect(() => {
@@ -347,40 +328,7 @@ export function FamilyTree({
           data-export-ignore="true"
           className="pointer-events-auto absolute left-3 top-3.5 z-20 flex flex-col items-start gap-2 sm:left-4 sm:flex-row sm:items-center"
         >
-          <div
-            role="group"
-            aria-label="Navigate generations"
-            className="flex items-center gap-1 rounded-xl border border-canvas-border bg-white/95 p-1 shadow-sm backdrop-blur-md"
-          >
-            <button
-              type="button"
-              onClick={handleFitView}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all active:scale-95 ${
-                activeGenFilter === 'all'
-                  ? 'bg-ink text-canvas'
-                  : 'text-ink-muted hover:bg-canvas-subtle hover:text-ink'
-              }`}
-            >
-              {t.all}
-            </button>
-            {generations.map((g) => (
-              <button
-                key={g.level}
-                type="button"
-                onClick={() => handleFocusGeneration(g.level)}
-                title={`Focus Generation ${toRomanNumeral(g.level + 1)} (${g.memberIds.length} ${
-                  g.memberIds.length === 1 ? 'member' : 'members'
-                })`}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition-all active:scale-95 ${
-                  activeGenFilter === g.level
-                    ? 'bg-union-surface font-semibold text-union-deep'
-                    : 'text-ink-muted hover:bg-canvas-subtle hover:text-ink'
-                }`}
-              >
-                {language === 'hi' ? 'पीढ़ी' : 'Gen'} {toRomanNumeral(g.level + 1)}
-              </button>
-            ))}
-          </div>
+          <div className="hidden" />
 
           <button
             type="button"
