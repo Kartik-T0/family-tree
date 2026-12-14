@@ -73,7 +73,7 @@ interface FamilyTreeProps {
 export function FamilyTree({
   treeData,
   activeTreeName,
-  returnTreeName,
+  returnTreeName: _returnTreeName,
   savedTreeCount,
   targetNodes,
   edges,
@@ -87,7 +87,7 @@ export function FamilyTree({
   onOpenImport,
   onOpenSavedTrees,
   onLoadSample,
-  onExitSample,
+  onExitSample: _onExitSample,
   onCreateNewTree,
   onRenameActiveTree,
   onZoomChange,
@@ -232,38 +232,6 @@ export function FamilyTree({
       />
 
       {/* Non-destructive Sample Preview Banner with 1-click return to user's own saved tree */}
-      <AnimatePresence>
-        {isViewingSample && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            data-export-ignore="true"
-            className="pointer-events-auto absolute bottom-4 left-3 z-20 flex max-w-[calc(100vw-6rem)] flex-wrap items-center justify-center gap-1.5 rounded-full border border-union-border bg-white/95 px-3 py-1 text-[11px] text-ink-muted shadow-sm backdrop-blur-md sm:hidden"
-          >
-            <span className="inline-flex items-center gap-1.5 font-medium text-union-deep">
-              <Sparkles className="h-3.5 w-3.5 text-union-accent" />
-              <span>Sample tree</span>
-            </span>
-            {returnTreeName && (
-              <>
-                <span className="text-canvas-border" aria-hidden="true">
-                  |
-                </span>
-                <button
-                  type="button"
-                  onClick={onExitSample}
-                  className="inline-flex items-center gap-1 font-semibold text-ink underline-offset-2 hover:underline"
-                >
-                  <ArrowLeft className="h-3 w-3" />
-                  <span>Back to {returnTreeName}</span>
-                </button>
-              </>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Empty Canvas Welcome State */}
       <AnimatePresence>
         {treeData.members.length === 0 && !isViewingSample && (

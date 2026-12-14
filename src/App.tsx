@@ -35,7 +35,6 @@ import {
 import { MemberDetailsDrawer } from './components/MemberDetailsDrawer';
 import { ImportExport, type ImportExportMode } from './components/ImportExport';
 import { SavedTreesModal } from './components/SavedTreesModal';
-import { UserPlus } from 'lucide-react';
 
 const EMPTY_TREE_DATA: FamilyTreeData = { members: [], relationships: [] };
 
@@ -686,25 +685,6 @@ export default function App() {
           )}
         </AnimatePresence>
       </div>
-
-      {/* Fixed Add Member FAB - rendered outside layout container for true fixed positioning */}
-      {!isViewingSample && (
-        <motion.button
-          type="button"
-          onClick={() => setMemberFormModal({ mode: 'add', anchorMember: null })}
-          aria-label="Add family member"
-          title="Add family member"
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 20 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          className="fixed bottom-5 right-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-ink text-canvas shadow-floating ring-4 ring-ink/15 transition-shadow hover:shadow-[0_8px_24px_rgba(0,0,0,0.18)] active:scale-95"
-        >
-          <UserPlus className="h-5.5 w-5.5" strokeWidth={2} />
-        </motion.button>
-      )}
 
     </ReactFlowProvider>
   );

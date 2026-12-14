@@ -390,7 +390,7 @@ export function NavigationBar({
       >
         <Minus className="h-4 w-4" />
       </button>
-      <div className="my-0.5 h-px w-5 bg-canvas-border" aria-hidden="true" />
+      <div className="mx-0.5 h-5 w-px bg-canvas-border" aria-hidden="true" />
       <button
         type="button"
         onClick={onFitView}
@@ -411,10 +411,10 @@ export function NavigationBar({
       </button>
     </div>
 
-    {/* Mobile-Only Top-Right Vertical Bar: Archive & Preferences */}
+    {/* Mobile-Only Bottom-Left Horizontal Bar: Archive & Preferences */}
     <nav
       aria-label="Mobile family tree controls"
-      className="fixed right-3 top-[7.5rem] z-30 flex flex-col items-center gap-1 rounded-2xl border border-canvas-border bg-canvas/90 p-1 shadow-floating backdrop-blur-md sm:hidden"
+      className="fixed bottom-4 left-3 z-30 flex flex-row items-center gap-1 rounded-2xl border border-canvas-border bg-canvas/90 p-1 shadow-floating backdrop-blur-md sm:hidden"
     >
       <button
         type="button"
@@ -459,7 +459,7 @@ export function NavigationBar({
         </button>
       )}
 
-      <div className="my-0.5 h-px w-5 bg-canvas-border" aria-hidden="true" />
+      <div className="mx-0.5 h-5 w-px bg-canvas-border" aria-hidden="true" />
 
       <button
         type="button"
