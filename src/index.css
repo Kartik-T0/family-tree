@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html.dark body,
+  html.dark #root {
+    background-color: #111827;
+    color: #F3F4F6;
+  }
+
+  html.dark header {
+    background-color: rgba(17, 24, 39, 0.92) !important;
+    border-color: #1F2937 !important;
+    color: #F3F4F6 !important;
+  }
+
+  html.dark .bg-white,
+  html.dark .bg-white\/95,
+  html.dark .bg-white\/90,
+  html.dark .bg-white\/80,
+  html.dark .bg-white\/70,
+  html.dark .bg-white\/65,
+  html.dark .bg-white\/60,
+  html.dark .bg-canvas,
+  html.dark .bg-canvas\/90,
+  html.dark .bg-canvas-subtle {
+    background-color: #1F2937 !important;
+    color: #F3F4F6 !important;
+    border-color: #374151 !important;
+  }
+
+  html.dark .text-ink,
+  html.dark .text-ink-muted,
+  html.dark .text-ink-subtle {
+    color: #E5E7EB !important;
+  }
+
+  html.dark dialog {
+    background-color: #1F2937 !important;
+    color: #F3F4F6 !important;
+    border-color: #374151 !important;
+  }
+
+  html.dark input,
+  html.dark select,
+  html.dark textarea {
+    background-color: #111827 !important;
+    color: #F9FAFB !important;
+    border-color: #374151 !important;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #FAF9F6;
+    color: #1C1917;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    transition: background-color 350ms ease, color 350ms ease;
+  }
+
+  /* Modern Web Guidance: accessible high-contrast focus-visible outline */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #6D28D9;
+    outline-offset: 2px;
+  }
+
+  /* Modern Web Guidance: prevent scroll chaining behind modal <dialog> without locking body */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(28, 25, 23, 0.28);
+    backdrop-filter: blur(3px);
+  }
+}
+
+/* Modal dialog entrance animation */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-pop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  dialog[open]::backdrop {
+    animation: backdrop-fade 200ms ease-out both;
+  }
+}
+
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* React Flow overrides for clean archival look */
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__node-spouseConnector {
+  pointer-events: none !important;
+  cursor: default;
+}
+
+.react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 6px !important;
+  height: 6px !important;
+  min-width: 6px !important;
+  min-height: 6px !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__edges {
+  z-index: 1;
+}
+
+.react-flow__nodes {
+  z-index: 2;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DCD8CF;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4BFB4;
+}
