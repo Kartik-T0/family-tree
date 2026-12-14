@@ -92,7 +92,7 @@ export function UpcomingBirthdaysWidget({
     <div
       ref={containerRef}
       data-export-ignore="true"
-      className="pointer-events-auto absolute right-4 top-4 z-20 flex flex-col items-end"
+      className="pointer-events-auto absolute right-4 top-4 z-30 flex flex-col items-end"
     >
       {/* Circular Birthday Cap Button */}
       <button

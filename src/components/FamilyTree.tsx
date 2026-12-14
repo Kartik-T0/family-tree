@@ -239,7 +239,7 @@ export function FamilyTree({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             data-export-ignore="true"
-            className="pointer-events-auto absolute left-1/2 top-3.5 z-20 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-wrap items-center justify-center gap-2.5 rounded-full border border-union-border bg-white/95 px-4 py-1.5 text-xs text-ink-muted shadow-sm backdrop-blur-md"
+            className="pointer-events-auto absolute bottom-4 left-3 z-20 flex max-w-[calc(100vw-6rem)] flex-wrap items-center justify-center gap-1.5 rounded-full border border-union-border bg-white/95 px-3 py-1 text-[11px] text-ink-muted shadow-sm backdrop-blur-md sm:bottom-auto sm:left-1/2 sm:top-3.5 sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:gap-2.5 sm:px-4 sm:py-1.5 sm:text-xs"
           >
             <span className="inline-flex items-center gap-1.5 font-medium text-union-deep">
               <Sparkles className="h-3.5 w-3.5 text-union-accent" />
@@ -272,9 +272,19 @@ export function FamilyTree({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-6"
+            className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center p-6"
           >
-            <div className="pointer-events-auto max-w-md rounded-2xl border border-canvas-border bg-white/95 p-7 text-center shadow-floating backdrop-blur-md">
+            <div className="pointer-events-auto relative max-w-md rounded-2xl border border-canvas-border bg-white/95 p-7 text-center shadow-floating backdrop-blur-md">
+              {savedTreeCount > 0 && (
+                <button
+                  type="button"
+                  onClick={onOpenSavedTrees}
+                  className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-canvas-subtle hover:text-ink"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>Back</span>
+                </button>
+              )}
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-union-border bg-union-surface text-union-deep">
                 <UserPlus className="h-5 w-5" strokeWidth={1.8} />
               </div>
