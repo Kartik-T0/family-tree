@@ -86,7 +86,7 @@ export function MemberDetailsDrawer({
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: 320, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-          className="pointer-events-auto absolute bottom-4 right-4 top-16 z-30 flex w-80 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-canvas-border bg-white/95 shadow-floating backdrop-blur-md"
+          className="pointer-events-auto absolute bottom-4 left-4 right-4 top-16 z-30 flex flex-col overflow-hidden rounded-2xl border border-canvas-border bg-white/95 shadow-floating backdrop-blur-md sm:left-auto sm:w-80"
         >
           {/* Top bar */}
           <div className="flex items-center justify-between border-b border-canvas-border/80 px-5 py-3.5">

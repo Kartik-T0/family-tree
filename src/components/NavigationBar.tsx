@@ -126,7 +126,8 @@ export function NavigationBar({
   };
 
   return (
-    <header className="relative z-40 flex h-14 w-full shrink-0 items-center justify-between border-b border-canvas-border bg-canvas/90 px-3 backdrop-blur-md sm:px-5">
+    <>
+      <header className="relative z-40 flex h-14 w-full shrink-0 items-center justify-between gap-2 border-b border-canvas-border bg-canvas/90 px-3 backdrop-blur-md sm:px-5">
       {/* Brand + Inline Editable Family Tree Title */}
       <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
         <div className="flex items-center gap-2">
@@ -206,7 +207,7 @@ export function NavigationBar({
               type="button"
               onClick={() => setIsEditingTitle(true)}
               title="Click to edit family tree title"
-              className="group inline-flex max-w-[170px] items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-canvas-subtle sm:max-w-[230px]"
+              className="group inline-flex max-w-[180px] items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-canvas-subtle sm:max-w-[230px]"
             >
               <span className="truncate">{activeTreeName}</span>
               <Pencil className="h-3 w-3 shrink-0 text-ink-subtle transition-colors group-hover:text-union-deep" />
@@ -227,9 +228,14 @@ export function NavigationBar({
         </span>
       </div>
 
-      {/* Viewport & Archive Controls */}
-      <nav aria-label="Family tree controls" className="flex items-center gap-1 sm:gap-1.5">
-        {/* Zoom & Viewport Group */}
+      {/* Mobile-only Generation & Member Count Pill */}
+      <div className="shrink-0 rounded-full border border-canvas-border bg-white/80 px-2.5 py-1 text-[11px] font-medium tabular-nums text-ink-muted sm:hidden">
+        {memberCount} {memberCount === 1 ? 'member' : 'members'} · {generationCount}{' '}
+        {generationCount === 1 ? 'gen' : 'gens'}
+      </div>
+
+      {/* Desktop Controls (unchanged on PC) */}
+      <nav aria-label="Family tree controls" className="hidden items-center gap-1.5 sm:flex">
         <div className="flex items-center gap-0.5 rounded-lg bg-canvas-subtle/60 px-1 py-0.5">
           <button
             type="button"
@@ -240,14 +246,12 @@ export function NavigationBar({
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
-
           <span
             aria-live="polite"
             className="hidden min-w-[42px] select-none text-center text-[11px] font-medium tabular-nums text-ink-muted md:inline-block"
           >
             {zoomPercent}%
           </span>
-
           <button
             type="button"
             onClick={onZoomIn}
@@ -257,9 +261,7 @@ export function NavigationBar({
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
-
           <div className="mx-0.5 h-3.5 w-px bg-canvas-border" aria-hidden="true" />
-
           <button
             type="button"
             onClick={onFitView}
@@ -270,7 +272,6 @@ export function NavigationBar({
             <Maximize2 className="h-3.5 w-3.5" />
             <span className="hidden lg:inline">{t.fit}</span>
           </button>
-
           <button
             type="button"
             onClick={onResetView}
@@ -283,9 +284,8 @@ export function NavigationBar({
           </button>
         </div>
 
-        <div className="mx-1 hidden h-4 w-px bg-canvas-border sm:block" aria-hidden="true" />
+        <div className="mx-1 h-4 w-px bg-canvas-border" aria-hidden="true" />
 
-        {/* Saved Trees & Sample Data */}
         <button
           type="button"
           onClick={onOpenSavedTrees}
@@ -293,7 +293,7 @@ export function NavigationBar({
           className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-ink transition-colors hover:bg-canvas-subtle active:scale-[0.98]"
         >
           <FolderOpen className="h-3.5 w-3.5 text-ink-muted" />
-          <span className="hidden sm:inline">{t.myTrees}</span>
+          <span>{t.myTrees}</span>
           <span className="text-[11px] font-semibold tabular-nums text-ink-subtle">
             {savedTreeCount}
           </span>
@@ -331,7 +331,6 @@ export function NavigationBar({
 
         <div className="mx-1 hidden h-4 w-px bg-canvas-border md:block" aria-hidden="true" />
 
-        {/* Import & Export */}
         <button
           type="button"
           onClick={onImportClick}
@@ -350,23 +349,155 @@ export function NavigationBar({
           <span className="hidden md:inline">{t.exportBtn}</span>
         </button>
 
-        {/* Top-Right Collapsible Preferences Menu (Language, Font Size, Dark/Light Theme) */}
-        <div ref={prefsRef} className="relative">
-          <button
-            type="button"
-            aria-label={t.settings}
-            aria-expanded={isPrefsOpen}
-            aria-haspopup="menu"
-            title={t.settings}
-            onClick={() => setIsPrefsOpen((v) => !v)}
-            className={`flex h-8 w-8 items-center justify-center rounded-xl border transition-colors active:scale-95 ${
-              isPrefsOpen
-                ? 'border-union-accent bg-union-surface text-union-deep'
-                : 'border-canvas-border bg-white text-ink-muted hover:bg-canvas-subtle hover:text-ink'
-            }`}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-          </button>
+        <button
+          type="button"
+          aria-label={t.settings}
+          aria-expanded={isPrefsOpen}
+          aria-haspopup="menu"
+          title={t.settings}
+          onClick={() => setIsPrefsOpen((v) => !v)}
+          className={`flex h-8 w-8 items-center justify-center rounded-xl border transition-colors active:scale-95 ${
+            isPrefsOpen
+              ? 'border-union-accent bg-union-surface text-union-deep'
+              : 'border-canvas-border bg-white text-ink-muted hover:bg-canvas-subtle hover:text-ink'
+          }`}
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5" />
+        </button>
+      </nav>
+    </header>
+
+    {/* Mobile-Only Top-Left Vertical Bar: Zoom & Viewport */}
+    <div
+      aria-label="Viewport controls"
+      className="fixed left-3 top-[4.25rem] z-30 flex flex-col items-center gap-1 rounded-2xl border border-canvas-border bg-canvas/90 p-1 shadow-floating backdrop-blur-md sm:hidden"
+    >
+      <button
+        type="button"
+        onClick={onZoomIn}
+        aria-label="Zoom in"
+        title={`Zoom in (${zoomPercent}%)`}
+        className="flex h-8 w-8 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas-subtle hover:text-ink active:scale-95"
+      >
+        <Plus className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        onClick={onZoomOut}
+        aria-label="Zoom out"
+        title={`Zoom out (${zoomPercent}%)`}
+        className="flex h-8 w-8 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas-subtle hover:text-ink active:scale-95"
+      >
+        <Minus className="h-4 w-4" />
+      </button>
+      <div className="my-0.5 h-px w-5 bg-canvas-border" aria-hidden="true" />
+      <button
+        type="button"
+        onClick={onFitView}
+        aria-label={t.fit}
+        title={t.fit}
+        className="flex h-8 w-8 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas-subtle hover:text-ink active:scale-95"
+      >
+        <Maximize2 className="h-3.5 w-3.5" />
+      </button>
+      <button
+        type="button"
+        onClick={onResetView}
+        aria-label={t.reset}
+        title={t.reset}
+        className="flex h-8 w-8 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas-subtle hover:text-ink active:scale-95"
+      >
+        <RotateCcw className="h-3.5 w-3.5" />
+      </button>
+    </div>
+
+    {/* Mobile-Only Top-Right Vertical Bar: Archive & Preferences */}
+    <nav
+      aria-label="Mobile family tree controls"
+      className="fixed right-3 top-[4.25rem] z-30 flex flex-col items-center gap-1 rounded-2xl border border-canvas-border bg-canvas/90 p-1 shadow-floating backdrop-blur-md sm:hidden"
+    >
+      <button
+        type="button"
+        onClick={onOpenSavedTrees}
+        title="Search and open saved family trees on this device"
+        aria-label={t.myTrees}
+        className="relative flex h-8 w-8 items-center justify-center rounded-xl text-ink transition-colors hover:bg-canvas-subtle active:scale-95"
+      >
+        <FolderOpen className="h-4 w-4 text-ink-muted" />
+        <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-union-surface px-1 text-[9px] font-bold tabular-nums text-union-deep">
+          {savedTreeCount}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        onClick={onToggleSampleClick}
+        title={
+          isViewingSample
+            ? 'Return to your saved family tree'
+            : 'Preview sample family tree without losing your progress'
+        }
+        aria-label={isViewingSample ? t.exitSample : t.sampleData}
+        className={`flex h-8 w-8 items-center justify-center rounded-xl transition-colors active:scale-95 ${
+          isViewingSample
+            ? 'bg-union-surface text-union-deep'
+            : 'text-ink-muted hover:bg-canvas-subtle hover:text-ink'
+        }`}
+      >
+        <Sparkles className="h-4 w-4 text-union-accent" />
+      </button>
+
+      {!isViewingSample && memberCount > 0 && (
+        <button
+          type="button"
+          onClick={onClearTreeClick}
+          title={`Clear all progress in ${activeTreeName}`}
+          aria-label={t.clearTree}
+          className="flex h-8 w-8 items-center justify-center rounded-xl text-rose-600 transition-colors hover:bg-rose-50 active:scale-95"
+        >
+          <Eraser className="h-4 w-4" />
+        </button>
+      )}
+
+      <div className="my-0.5 h-px w-5 bg-canvas-border" aria-hidden="true" />
+
+      <button
+        type="button"
+        onClick={onImportClick}
+        title={t.importBtn}
+        aria-label={t.importBtn}
+        className="flex h-8 w-8 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas-subtle hover:text-ink active:scale-95"
+      >
+        <Download className="h-4 w-4" />
+      </button>
+
+      <button
+        type="button"
+        onClick={onExportClick}
+        title={t.exportBtn}
+        aria-label={t.exportBtn}
+        className="flex h-8 w-8 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas-subtle hover:text-ink active:scale-95"
+      >
+        <Upload className="h-4 w-4" />
+      </button>
+
+      {/* Collapsible Preferences Menu */}
+      <div ref={prefsRef} className="relative">
+        <button
+          type="button"
+          aria-label={t.settings}
+          aria-expanded={isPrefsOpen}
+          aria-haspopup="menu"
+          title={t.settings}
+          onClick={() => setIsPrefsOpen((v) => !v)}
+          className={`flex h-8 w-8 items-center justify-center rounded-xl transition-colors active:scale-95 ${
+            isPrefsOpen
+              ? 'bg-union-surface text-union-deep'
+              : 'text-ink-muted hover:bg-canvas-subtle hover:text-ink'
+          }`}
+        >
+          <SlidersHorizontal className="h-4 w-4" />
+        </button>
 
           <AnimatePresence>
             {isPrefsOpen && (
@@ -419,6 +550,6 @@ export function NavigationBar({
           </AnimatePresence>
         </div>
       </nav>
-    </header>
+    </>
   );
 }
